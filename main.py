@@ -2,8 +2,9 @@ import os
 import sys
 def main():
     os.makedirs('/output',exist_ok=True)
-    names=[x for x in os.listdir('/input') if x.endswith('.in')] or [x for x in os.listdir('/input') if os.path.isfile('/input/'+x)]
-    fn=os.path.join('/input',names[0])
+    ind=os.environ.get('MAKEFUN_INPUT_DIR','/input')
+    names=[x for x in os.listdir(ind) if x.endswith('.in')] or [x for x in os.listdir(ind) if os.path.isfile(ind+'/'+x)]
+    fn=os.path.join(ind,names[0])
     with open(fn,'rb') as f: data=f.read().split()
     n=int(data[0]); m=int(data[1])
     us=list(map(int,data[2::3])); vs=list(map(int,data[3::3])); ws=list(map(int,data[4::3]))
@@ -21,5 +22,5 @@ def main():
             total+=ws[i]; cnt+=1
             if cnt==need: break
     out=str(total) if cnt==need else '-1'
-    with open('/output/'+os.listdir('/input')[0][:-3]+'.out','w') as f: f.write(out+'\n')
+    with open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/'+names[0][:-3]+'.out','w') as f: f.write(out+'\n')
 main()
