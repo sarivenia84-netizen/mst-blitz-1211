@@ -2,7 +2,8 @@ import os
 import sys
 def main():
     os.makedirs('/output',exist_ok=True)
-    fn=os.path.join('/input',os.listdir('/input')[0])
+    names=[x for x in os.listdir('/input') if x.endswith('.in')] or [x for x in os.listdir('/input') if os.path.isfile('/input/'+x)]
+    fn=os.path.join('/input',names[0])
     with open(fn,'rb') as f: data=f.read().split()
     n=int(data[0]); m=int(data[1])
     us=list(map(int,data[2::3])); vs=list(map(int,data[3::3])); ws=list(map(int,data[4::3]))
