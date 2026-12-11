@@ -10,8 +10,10 @@ def main():
     total=0; cnt=0; need=n-1
     for i in sorted(range(m),key=ws.__getitem__):
         u=us[i]; v=vs[i]
-        while p[u]!=u: p[u]=p[p[u]]; u=p[u]
-        while p[v]!=v: p[v]=p[p[v]]; v=p[v]
+        pu=p[u]
+        while pu!=u: p[u]=p[pu]; u=pu; pu=p[u]
+        pv=p[v]
+        while pv!=v: p[v]=p[pv]; v=pv; pv=p[v]
         if u!=v:
             if sz[u]<sz[v]: u,v=v,u
             p[v]=u; sz[u]+=sz[v]
